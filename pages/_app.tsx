@@ -28,7 +28,6 @@ const TAG_NAMES = {
   privacy: 'Privacy policy | Digital Aid Seattle',
   team: 'The Team | Digital Aid Seattle',
 }
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID || ''
 
 const ConsentFeatures = () => {
   const { accept, consent, isInitialized, reject } = useCookieConsent()
@@ -87,8 +86,6 @@ export default function App({ Component, pageProps }: AppProps) {
           <Component {...pageProps} />
           <ConsentFeatures />
           <GoogleTrackingGate />
-          {/* <GoogleAnalytics gaId={GA_ID} />
-          <ConversionTracker /> */}
         </ThemeProvider>
       </CookieConsentProvider>
     </>

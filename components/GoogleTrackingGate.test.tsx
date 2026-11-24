@@ -1,8 +1,9 @@
 import { cleanup, render, screen, waitFor } from '@testing-library/react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { CookieConsentProvider } from 'hooks/useCookieConsent'
 import { CONSENT_STORAGE_KEY } from 'lib/cookieConsent'
+import { useFeature } from '../services/FeatureService'
 import { GoogleTrackingGate } from './GoogleTrackingGate'
 
 vi.mock('@next/third-parties/google', () => ({
@@ -15,12 +16,22 @@ vi.mock('./ConversionTracker', () => ({
   ConversionTracker: () => <div data-testid="conversion-tracker" />,
 }))
 
+vi.mock('../services/FeatureService', () => ({
+  useFeature: vi.fn(),
+}))
+
+const mockedUseFeature = vi.mocked(useFeature)
+
 const renderGate = () =>
   render(
     <CookieConsentProvider>
-      <GoogleTrackingGate trackingEnabled />
+      <GoogleTrackingGate />
     </CookieConsentProvider>
   )
+
+beforeEach(() => {
+  mockedUseFeature.mockReturnValue({ status: 'fetched', data: true })
+})
 
 afterEach(() => {
   cleanup()
@@ -28,6 +39,7 @@ afterEach(() => {
   delete window.dataLayer
   delete window.__dasConsentDefaultsQueued
   vi.unstubAllEnvs()
+  vi.clearAllMocks()
 })
 
 describe('GoogleTrackingGate', () => {
@@ -67,5 +79,49 @@ describe('GoogleTrackingGate', () => {
       'G-approved'
     )
     expect(screen.getByTestId('conversion-tracker')).toBeInTheDocument()
+  })
+
+  it('does not load Google tracking when the Sanity flag is disabled', async () => {
+    vi.stubEnv('NEXT_PUBLIC_GA_ID', 'G-approved')
+    mockedUseFeature.mockReturnValue({ status: 'fetched', data: false })
+    localStorage.setItem(
+      CONSENT_STORAGE_KEY,
+      JSON.stringify({ status: 'accepted', timestamp: Date.now(), version: 1 })
+    )
+
+    renderGate()
+
+    await waitFor(() => expect(window.dataLayer?.length).toBeGreaterThan(0))
+    expect(screen.queryByTestId('google-analytics')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('conversion-tracker')).not.toBeInTheDocument()
+  })
+
+  it('does not load Google tracking while the Sanity flag is unresolved', async () => {
+    vi.stubEnv('NEXT_PUBLIC_GA_ID', 'G-approved')
+    mockedUseFeature.mockReturnValue({ status: 'fetching', data: undefined })
+    localStorage.setItem(
+      CONSENT_STORAGE_KEY,
+      JSON.stringify({ status: 'accepted', timestamp: Date.now(), version: 1 })
+    )
+
+    renderGate()
+
+    await waitFor(() => expect(window.dataLayer?.length).toBeGreaterThan(0))
+    expect(screen.queryByTestId('google-analytics')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('conversion-tracker')).not.toBeInTheDocument()
+  })
+
+  it('does not load Google tracking without a GA ID', async () => {
+    vi.stubEnv('NEXT_PUBLIC_GA_ID', '')
+    localStorage.setItem(
+      CONSENT_STORAGE_KEY,
+      JSON.stringify({ status: 'accepted', timestamp: Date.now(), version: 1 })
+    )
+
+    renderGate()
+
+    await waitFor(() => expect(window.dataLayer?.length).toBeGreaterThan(0))
+    expect(screen.queryByTestId('google-analytics')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('conversion-tracker')).not.toBeInTheDocument()
   })
 })
