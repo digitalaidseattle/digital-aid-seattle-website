@@ -11,6 +11,16 @@ import { CodaRow, CodaService } from './codaService';
 const CODA_DOC_ID = "24QYb2RP0g";
 const VENTURE_TABLE_ID = 'grid-UdXLv7wwqh';
 
+function linkUrl(value: any): string | undefined {
+    const url = typeof value === 'string' ? CodaService.removeBackTicks(value) : value?.url;
+    return (url as string) || undefined;
+}
+
+function textValue(value: any): string | undefined {
+    const text = CodaService.removeBackTicks(value);
+    return typeof text === 'string' && text.trim() ? text : undefined;
+}
+
 function coda2Entity(row: CodaRow): DASProject {
 
     const imageSrc = Array.isArray(row.values['Org Icon - For DAS Website']) && row.values['Org Icon - For DAS Website'].length > 0
@@ -37,6 +47,10 @@ function coda2Entity(row: CodaRow): DASProject {
         problem: CodaService.removeBackTicks(row.values['Problem - For DAS Website']),
         solution: CodaService.removeBackTicks(row.values['Solution - For DAS Website']),
         impact: CodaService.removeBackTicks(row.values['Impact - For DAS Website']),
+        githubRepo: linkUrl(row.values['GitHub repo']),
+        appLink: linkUrl(row.values['App link']),
+        stage: textValue(row.values['Stage']),
+        stageNote: textValue(row.values['Stage note']),
     } as DASProject;
     return venture;
 }

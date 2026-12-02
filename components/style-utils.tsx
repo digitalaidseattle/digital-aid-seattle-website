@@ -23,3 +23,6 @@ export const Section = styled(Stack)(({ theme }) => ({
 export const TextSection = styled(Stack)(() => ({
   gap: '2rem',
 }))
+
+export const cardShadow =
+  '0px 4px 8px 0px rgba(52, 61, 62, 0.08), 0px 8px 16px 0px rgba(52, 61, 62, 0.08)'

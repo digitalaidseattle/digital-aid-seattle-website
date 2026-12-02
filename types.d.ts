@@ -79,6 +79,10 @@ type DASProject = {
   display: boolean
   imageSrc: string
   ventureCode: string
+  githubRepo?: string
+  appLink?: string
+  stage?: string
+  stageNote?: string
 }
 
 type DASQandA = {

@@ -11,6 +11,8 @@ import { ProjectBodyMarkdownSection, ProjectFooterSection, ProjectHeaderSection,
 import SectionContainer from 'components/layout/SectionContainer'
 import { BlockComponent, LoadingContext, withBasicLayout } from 'components/layouts'
 import { Section, Subheader } from 'components/style-utils'
+import GitHubAtAGlance from 'components/GitHubAtAGlance'
+import VentureDetailsCard from 'components/VentureDetailsCard'
 import { usePartners } from 'components/usePartners'
 import { useProjects } from 'components/useProjects'
 import { useVolunteers } from 'components/useVolunteers'
@@ -79,10 +81,12 @@ const ProjectIndividualPage = () => {
           maxWidth="880px"
           margin="0 auto"
         >
+          <VentureDetailsCard project={project} />
           <ProjectBodyMarkdownSection title={ProjectLabels.description} text={project.description} />
           <ProjectBodyMarkdownSection title={ProjectLabels.problem} text={project.problem} />
           <ProjectBodyMarkdownSection title={ProjectLabels.solution} text={project.solution} />
           <ProjectBodyMarkdownSection title={ProjectLabels.impact} text={project.impact} />
+          <GitHubAtAGlance project={project} />
           <ProjectTeamSection title="Current team" members={teamMembers} />
           <Section>
             <Subheader variant="headlineMedium">
