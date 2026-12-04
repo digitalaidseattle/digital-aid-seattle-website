@@ -9,6 +9,7 @@ import { useFeature } from 'services/FeatureService'
 import { ReactNode } from 'react'
 import OSLogo from '../assets/darkThemeLogo.svg'
 import EmailFormContainer from './email-form/EmailFormContainer'
+import { useCookieConsent } from 'hooks/useCookieConsent'
 
 const SubText = styled(Typography)(({ theme }) => ({
   color: theme.palette.primary.contrastText,
@@ -78,11 +79,30 @@ const LogoBox = () => {
 const AboutBox = () => {
   const { data: faq } = useFeature('faq')
   const { data: newsletter } = useFeature('newsletter')
+  const { reset } = useCookieConsent()
 
   return (
     <Box>
       <FooterItemTitle>About Us</FooterItemTitle>
       <LinkSubItem url="/privacy" name="Privacy Policy" />
+      <Typography
+        component="button"
+        className="link"
+        onClick={reset}
+        sx={{
+          background: 'none',
+          border: 0,
+          color: (theme) => theme.palette.primary.contrastText,
+          cursor: 'pointer',
+          fontFamily: 'inherit',
+          fontSize: '1rem',
+          marginTop: '1rem',
+          padding: 0,
+          textDecoration: 'none',
+        }}
+      >
+        Cookie settings
+      </Typography>
       {faq && <LinkSubItem url="/faq" name="FAQ" />}
       {newsletter && <LinkSubItem url="/newsletters" name="Newsletters" />}
     </Box>
@@ -235,7 +255,7 @@ const CommonFooterLargeScreen = () => {
       <Box
         sx={{
           paddingY: '5rem',
-          height: '28rem',
+          height: '30.5rem',
         }}
       >
         <Grid container spacing={4}>
