@@ -34,7 +34,7 @@ The website is built using **Next.js**, a React-based framework for server-side 
 
 ## System Requirements
 
-1. [Node.js](https://nodejs.org/en/) 20.11 or newer (see .nvmrc)
+1. [Node.js](https://nodejs.org/en/) 22.21 or newer (see .nvmrc)
 
 ## Local Environment Setup
 
