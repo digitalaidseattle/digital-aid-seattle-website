@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react'
 import { theme } from 'theme/theme'
 
 import { Seo } from 'components/seo'
+import { ChatWidget } from 'components/ChatWidget'
 import { CookieConsentBanner } from 'components/CookieConsentBanner'
 import { GoogleTrackingGate } from 'components/GoogleTrackingGate'
 import { CookieConsentProvider, useCookieConsent } from 'hooks/useCookieConsent'
@@ -85,6 +86,7 @@ export default function App({ Component, pageProps }: AppProps) {
         <ThemeProvider theme={theme}>
           <Component {...pageProps} />
           <ConsentFeatures />
+          <ChatWidget />
           <GoogleTrackingGate />
         </ThemeProvider>
       </CookieConsentProvider>

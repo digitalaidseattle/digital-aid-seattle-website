@@ -1,7 +1,7 @@
 {
   "private": true,
   "scripts": {
-    "build": "next build",
+    "build": "tsx scripts/buildChatKnowledge.ts && next build",
     "dev": "next",
     "format": "npx prettier --write . --ignore-path .gitignore",
     "lint": "next lint -- --ignore-path .gitignore",
@@ -58,6 +58,7 @@
     "jsdom": "26.1.0",
     "prettier": "^2.8.8",
     "prettier-plugin-packagejson": "^2.5.22",
+    "tsx": "^4.23.16",
     "typescript": "^5.7.0",
     "vitest": "3.2.4"
   },
