@@ -23,24 +23,24 @@
     "@mui/material": "^6.5.0",
     "@next/third-parties": "^16.4.5",
     "@portabletext/react": "^6.2.0",
-    "@sanity/icons": "^5.0.0",
-    "@sanity/image-url": "^1.2.0",
-    "@sanity/orderable-document-list": "^1.1.0",
-    "@sanity/vision": "^3.1.4",
+    "@sanity/icons": "^5.4.1",
+    "@sanity/image-url": "^2.2.0",
+    "@sanity/orderable-document-list": "^3.0.2",
+    "@sanity/vision": "^7.1.0",
     "@types/material-ui": "^0.21.18",
     "@vercel/node": "^3.2.29",
     "dayjs": "^1.11.21",
     "next": "^16.4.5",
-    "next-sanity": "^13.1.1",
+    "next-sanity": "^13.5.2",
     "next-sanity-image": "^6.2.0",
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-markdown": "^9.1.0",
     "react-slick": "^0.30.3",
-    "sanity": "^6.4.0",
+    "sanity": "^7.1.0",
     "sib-api-v3-sdk": "^8.5.0",
     "slick-carousel": "^1.8.1",
-    "styled-components": "^6.4.3"
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
     "@testing-library/dom": "10.4.1",
@@ -60,9 +60,9 @@
     "prettier-plugin-packagejson": "^2.5.22",
     "tsx": "^4.23.16",
     "typescript": "^5.7.0",
-    "vitest": "3.2.4"
+    "vitest": "4.1.12"
   },
   "engines": {
-    "node": ">=20.11"
+    "node": ">=22.21"
   }
 }

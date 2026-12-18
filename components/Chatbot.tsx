@@ -31,7 +31,7 @@ const STARTERS = [
 
 const EMAIL = `[${CONTACT_EMAIL}](mailto:${CONTACT_EMAIL})`
 
-export const ERROR_MESSAGES = {
+const ERROR_MESSAGES = {
   busy: `Whoa, lots of people are asking questions right now and I've hit my limit for the moment. Give me a minute and try again, or email ${EMAIL} and a real person will get back to you.`,
   unavailable: `Sorry, I can't reach my answer service right now. That's on our side, not yours. Please try again in a few minutes, or email ${EMAIL}.`,
   not_ready: `I'm not fully set up yet, so I can't answer questions today. Please email ${EMAIL} and the team will help you out.`,
