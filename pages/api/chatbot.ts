@@ -57,11 +57,11 @@ const isValid = (messages: unknown): messages is Message[] =>
   )
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
-  const { GEMINI_API_KEY, GEMINI_STORE_ID } = process.env
+  const { GEMINI_API_KEY, CHATBOT_GEMINI_STORE_ID } = process.env
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'invalid' })
   }
-  if (!GEMINI_API_KEY || !GEMINI_STORE_ID) {
+  if (!GEMINI_API_KEY || !CHATBOT_GEMINI_STORE_ID) {
     return res.status(503).json({ error: 'not_ready' })
   }
   const messages = req.body?.messages
@@ -98,7 +98,9 @@ The user is on https://digitalaidseattle.org${page}, headed "${heading}". "This 
               parts: [{ text: content }],
             })),
             tools: [
-              { fileSearch: { fileSearchStoreNames: [GEMINI_STORE_ID] } },
+              {
+                fileSearch: { fileSearchStoreNames: [CHATBOT_GEMINI_STORE_ID] },
+              },
             ],
           }),
           signal: AbortSignal.timeout(10000),

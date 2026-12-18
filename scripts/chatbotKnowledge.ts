@@ -55,7 +55,7 @@ const upload = async (
   docs: { name: string; text: string; chunkTokens: number }[]
 ) => {
   const store: string =
-    process.env.GEMINI_STORE_ID ??
+    process.env.CHATBOT_GEMINI_STORE_ID ??
     (
       await gemini('v1beta/fileSearchStores', {
         method: 'POST',
@@ -172,7 +172,7 @@ const main = async () => {
       .filter((page) => page.text),
     events: pick(
       (await load('events', () => eventsService.getActiveEvents())).map(
-        (event) => ({ ...event, link: `/event/${event.id}` })
+        (event) => ({ ...event, link: `${SITE}/event/${event.id}` })
       ),
       [
         'title',
@@ -195,7 +195,7 @@ const main = async () => {
         .filter((role) => role.status === 'Active')
         .map((role) => ({
           ...role,
-          link: `/volunteer/${encodeURIComponent(role.key)}`,
+          link: `${SITE}/volunteer/${encodeURIComponent(role.key)}`,
         })),
       [
         'role',
@@ -214,7 +214,7 @@ const main = async () => {
     ventures: pick(
       ventures.map((venture) => ({
         ...venture,
-        link: `/${venture.projectLink}`,
+        link: `${SITE}/${venture.projectLink}`,
       })),
       [
         'title',
@@ -240,7 +240,10 @@ const main = async () => {
   const people = volunteers
     .filter(
       (person) =>
-        person.status === 'Active' && person.cadreContributor.length > 0
+        person.status === 'Active' &&
+        ['Cadre', 'Contributor'].some((tag) =>
+          person.cadreContributor.includes(tag)
+        )
     )
     .map(({ name, role }) => ({
       name,
