@@ -35,9 +35,6 @@ yarn-error.log*
 # local env files
 .env*.local
 
-# chat bot knowledge, built by scripts/buildChatKnowledge.ts
-data/chat-knowledge.md
-
 # vercel
 .vercel
 

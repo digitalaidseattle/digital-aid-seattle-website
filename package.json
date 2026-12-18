@@ -1,7 +1,7 @@
 {
   "private": true,
   "scripts": {
-    "build": "tsx scripts/buildChatKnowledge.ts && next build",
+    "build": "tsx scripts/chatbotKnowledge.ts && next build",
     "dev": "next",
     "format": "npx prettier --write . --ignore-path .gitignore",
     "lint": "next lint -- --ignore-path .gitignore",

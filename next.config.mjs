@@ -8,9 +8,6 @@ const config = {
     ],
     loader: 'custom',
   },
-  outputFileTracingIncludes: {
-    '/api/chat': ['./data/chat-knowledge.md'],
-  },
   modularizeImports: {
     '@mui/icons-material': {
       transform: '@mui/icons-material/{{member}}',
